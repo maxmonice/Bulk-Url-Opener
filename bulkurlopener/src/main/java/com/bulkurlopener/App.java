@@ -1,13 +1,20 @@
 package com.bulkurlopener;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
-/**
- * Hello world!
- *
- */
+
 public class App 
 {
     public static void main( String[] args )
     {
-        System.out.println( "Hello World!" );
+        SwingUtilities.invokeLater(() -> {
+    
+        JFrame frame = new JFrame("Bulk URL Opener");
+        frame.setSize(800,600);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    
+        });
     }
 }
