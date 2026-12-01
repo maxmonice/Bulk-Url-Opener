@@ -35,6 +35,14 @@ public class App
                     url = url.trim();
                     try {
                         URI uri = URI.create(url);
+                        String scheme = uri.getScheme();
+                        if(!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)){
+                            System.out.println("Unsupported Protocol: " + url);
+                        }
+                        String host = uri.getHost();
+                        if(host == null && host.isBlank()){
+                            System.out.println("Invalid Host:" + url);
+                        }
                     } catch (IllegalArgumentException ex) {
                         System.out.println("Invalid URL: " + url);
                     }
