@@ -24,7 +24,7 @@ public class App
         JPanel panel = new JPanel();
         JTextArea urlInput = new JTextArea(15,50);
         JLabel urlLabel = new JLabel("Enter URL(s)");
-        JScrollPane urlScrollPane = new JScrollPane();
+        JScrollPane urlScrollPane = new JScrollPane(urlInput);
         JButton urlButton = new JButton("Execute");
 
 
@@ -47,7 +47,7 @@ public class App
                             continue;
                         }
                         try {
-                            ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start", "chrome", url);
+                            ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start",  "", "chrome", url);
                             pb.start();
                         } catch (IOException io) {
                             io.printStackTrace();
@@ -55,16 +55,13 @@ public class App
                     } catch (IllegalArgumentException ex) {
                         System.out.println("Invalid URL: " + url);
                     }
-                    System.out.println(url);
                 }
             }
         });
         
         panel.add(urlLabel);
-        panel.add(urlInput);
         panel.add(urlScrollPane);
         panel.add(urlButton);
-        
 
         frame.add(panel);
         frame.setVisible(true);
