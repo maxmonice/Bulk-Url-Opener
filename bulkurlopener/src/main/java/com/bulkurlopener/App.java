@@ -4,6 +4,8 @@ import javax.swing.SwingUtilities;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JButton;
 
 
 public class App 
@@ -20,9 +22,21 @@ public class App
         JPanel panel = new JPanel();
         JTextArea urlInput = new JTextArea(15,50);
         JLabel urlLabel = new JLabel("Enter URL(s)");
+        JScrollPane urlScrollPane = new JScrollPane();
+        JButton urlButton = new JButton("Execute");
 
+
+        urlButton.addActionListener(e -> {
+            String input = urlInput.getText();
+            String[] urls = input.split("\\R");
+            System.out.println(input);
+        });
+        
         panel.add(urlLabel);
         panel.add(urlInput);
+        panel.add(urlScrollPane);
+        panel.add(urlButton);
+        
 
         frame.add(panel);
         frame.setVisible(true);
