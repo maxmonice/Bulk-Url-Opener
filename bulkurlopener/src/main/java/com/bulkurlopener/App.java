@@ -47,7 +47,7 @@ public class App
                             continue;
                         }
                         try {
-                            ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start",  "", "chrome", url);
+                            ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start",  "", "chrome", "--incognito", url);
                             pb.start();
                         } catch (IOException io) {
                             io.printStackTrace();
