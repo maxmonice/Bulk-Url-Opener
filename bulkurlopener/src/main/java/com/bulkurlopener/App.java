@@ -7,6 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JButton;
 import java.net.URI;
+import java.io.IOException;
 
 
 public class App 
@@ -38,10 +39,18 @@ public class App
                         String scheme = uri.getScheme();
                         if(!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)){
                             System.out.println("Unsupported Protocol: " + url);
+                            continue;
                         }
                         String host = uri.getHost();
-                        if(host == null && host.isBlank()){
+                        if(host == null || host.isBlank()){
                             System.out.println("Invalid Host:" + url);
+                            continue;
+                        }
+                        try {
+                            ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start", "chrome", url);
+                            pb.start();
+                        } catch (IOException io) {
+                            io.printStackTrace();
                         }
                     } catch (IllegalArgumentException ex) {
                         System.out.println("Invalid URL: " + url);
