@@ -6,6 +6,7 @@ import javax.swing.JTextArea;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JButton;
+import java.net.URI;
 
 
 public class App 
@@ -30,7 +31,15 @@ public class App
             String input = urlInput.getText();
             String[] urls = input.split("\\R");
             for (String url : urls) {
-                if(!url.isBlank()) System.out.println(url);
+                if(!url.isBlank()) {
+                    url = url.trim();
+                    try {
+                        URI uri = URI.create(url);
+                    } catch (IllegalArgumentException ex) {
+                        System.out.println("Invalid URL: " + url);
+                    }
+                    System.out.println(url);
+                }
             }
         });
         
