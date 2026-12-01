@@ -29,7 +29,9 @@ public class App
         urlButton.addActionListener(e -> {
             String input = urlInput.getText();
             String[] urls = input.split("\\R");
-            System.out.println(input);
+            for (String url : urls) {
+                if(!url.isBlank()) System.out.println(url);
+            }
         });
         
         panel.add(urlLabel);
